@@ -1,0 +1,15 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Google Maps B2B Compliance Lead Workflow Standby MCP",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/mcp": {
+      "post": {
+        "summary": "Model Context Protocol JSON-RPC 2.0 endpoint",
+        "responses": { "200": { "description": "MCP tool response" } }
+      }
+    }
+  }
+}

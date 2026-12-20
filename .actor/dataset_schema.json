@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "businessName": { "type": "string", "description": "Business name or website title" },
+      "website": { "type": "string", "description": "Normalized business URL" },
+      "domain": { "type": "string", "description": "Normalized domain" },
+      "phone": { "type": "string", "description": "Phone number from Maps or website" },
+      "emails": { "type": "array", "description": "Verified business contact emails" },
+      "gdprConsentV2": { "type": "boolean", "description": "Google Consent Mode v2 detected" },
+      "wcagMissingAltCount": { "type": "integer", "description": "Images missing WCAG 1.1.1 alt text" },
+      "hasDmarc": { "type": "boolean", "description": "Anti-spoofing DMARC DNS record present" },
+      "hasHsts": { "type": "boolean", "description": "Strict-Transport-Security HTTPS header present" },
+      "issueCount": { "type": "integer", "description": "Total compliance & security gaps found" },
+      "agencyOpportunityScore": { "type": "integer", "description": "0-100 B2B sales opportunity score (higher = more urgent fixable flaws + valid email)" },
+      "pitchHook": { "type": "string", "description": "Ready-to-send personalized B2B outreach hook citing exact flaws found" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "B2B Agency Compliance Leads & Pitch Hooks",
+      "transformation": {
+        "fields": [
+          "businessName",
+          "domain",
+          "emails",
+          "phone",
+          "gdprConsentV2",
+          "wcagMissingAltCount",
+          "hasDmarc",
+          "issueCount",
+          "agencyOpportunityScore",
+          "pitchHook"
+        ]
+      },
+      "display": { "component": "table" }
+    }
+  }
+}

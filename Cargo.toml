@@ -1,0 +1,19 @@
+[package]
+name = "google-maps-b2b-compliance-lead-workflow"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "100% Rust Google Maps to B2B Compliance & Security Agency Pitch Workflow Actor + Standby MCP Server"
+
+[workspace]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

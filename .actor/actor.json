@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "name": "google-maps-b2b-compliance-lead-workflow",
+  "title": "Google Maps to B2B GDPR, WCAG & Security Agency Lead Workflow",
+  "description": "Zero-overhead 100% Rust agency lead workflow: pulls local businesses from Google Maps (using caller's runtime token) or target URLs, extracts verified emails/WhatsApp, audits GDPR Consent Mode v2, WCAG 2.2 AA & SPF/DMARC flaws, and writes ready-to-send B2B sales pitch hooks.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./openapi.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Audited Google Maps B2B Agency Leads & Pitch Hooks",
+    "properties": {
+      "leads": {
+        "type": "string",
+        "title": "Audited B2B Agency Leads",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Google Maps to B2B Compliance & Agency Pitch Workflow Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchQuery": {
+      "title": "Google Maps Business Category (Optional Chained Search)",
+      "type": "string",
+      "description": "When set with locationQuery, automatically chains compass/crawler-google-places under your run token to discover local businesses (e.g. 'dental clinic', 'ecommerce agency'). Leave empty to audit directWebsites only.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "locationQuery": {
+      "title": "City / Country for Google Maps Discovery",
+      "type": "string",
+      "description": "Target city/country for Google Maps business discovery (e.g. 'Berlin, Germany', 'Austin, TX').",
+      "editor": "textfield",
+      "default": "Berlin, Germany"
+    },
+    "maxPlaces": {
+      "title": "Max Businesses to Discover & Audit",
+      "type": "integer",
+      "description": "Maximum number of businesses to discover and audit in one workflow run (1-100).",
+      "default": 10
+    },
+    "directWebsites": {
+      "title": "Direct Business Websites (Instant Zero-Scraper Mode)",
+      "type": "array",
+      "description": "Optional list of business URLs or domains to audit directly without running Google Maps discovery.",
+      "editor": "stringList",
+      "default": [
+        "https://omni.bahatechsoftware.com"
+      ]
+    }
+  }
+}
