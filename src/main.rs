@@ -1,3 +1,4 @@
+mod guard;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::io::{BufRead, BufReader, Read, Write};
@@ -176,32 +177,16 @@ pub fn audit_business_live(business_name: &str, raw_url: &str, phone: &str) -> V
         });
     }
     let url = format!("https://{dom}");
-    let headers = Command::new("/usr/bin/curl")
-        .args(["-sSLI", "--max-time", "7", &url])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).to_ascii_lowercase())
-        .unwrap_or_default();
-    let mut html = Command::new("/usr/bin/curl")
-        .args(["-sSL", "--max-time", "8", "-A", "Mozilla/5.0 (compatible; BahaTechAgencyWorkflow/1.0)", &url])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-        .unwrap_or_default();
+    let headers = guard::safe_curl(&url, "Mozilla/5.0 (compatible; BahaTechAgencyWorkflow/1.0)", 7, true, false).to_ascii_lowercase();
+    let mut html = guard::safe_curl(&url, "Mozilla/5.0 (compatible; BahaTechAgencyWorkflow/1.0)", 8, false, false);
 
     if extract_emails(&html).is_empty() {
-        let contact_html = Command::new("/usr/bin/curl")
-            .args(["-sSL", "--max-time", "5", &format!("https://{dom}/contact")])
-            .output()
-            .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-            .unwrap_or_default();
+        let contact_html = guard::safe_curl(&format!("https://{dom}/contact"), "Mozilla/5.0 (compatible; BahaTechAgencyWorkflow/1.0)", 5, false, false);
         html.push('\n');
         html.push_str(&contact_html);
     }
 
-    let dmarc = Command::new("dig")
-        .args(["+short", "TXT", &format!("_dmarc.{dom}")])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).to_ascii_lowercase())
-        .unwrap_or_default();
+    let dmarc = guard::safe_dig("TXT", &format!("_dmarc.{dom}")).to_ascii_lowercase();
     let has_dmarc = dmarc.contains("v=dmarc1");
 
     analyze_html_for_pitch(business_name, &url, phone, &headers, &html, has_dmarc)
@@ -377,10 +362,14 @@ fn handle_http(mut stream: TcpStream) {
     let method = parts.next().unwrap_or("");
     let path = parts.next().unwrap_or("/");
     let mut content_len = 0usize;
+    let mut gw_secret = String::new();
     loop {
         let mut line = String::new();
         if reader.read_line(&mut line).unwrap_or(0) == 0 || line == "\r\n" || line == "\n" {
             break;
+        }
+        if line.to_ascii_lowercase().starts_with("x-mcpize-proxy-secret:") {
+            gw_secret = line.splitn(2, ':').nth(1).unwrap_or("").trim().to_string();
         }
         if line.to_ascii_lowercase().starts_with("content-length:") {
             content_len = line.split(':').nth(1).unwrap_or("0").trim().parse().unwrap_or(0);
@@ -391,6 +380,11 @@ fn handle_http(mut stream: TcpStream) {
         let _ = reader.read_exact(&mut body);
     }
 
+    if method == "POST" && path.starts_with("/mcp") && !guard::gateway_allows(&gw_secret) {
+        let msg = "{\"error\":\"unauthorized gateway\"}";
+        let _ = stream.write_all(format!("HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", msg.len(), msg).as_bytes());
+        return;
+    }
     let resp_json = if method == "POST" && path.starts_with("/mcp") {
         let req: Value = serde_json::from_slice(&body).unwrap_or(Value::Null);
         let id = req.get("id").cloned().unwrap_or(json!(1));
