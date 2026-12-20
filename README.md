@@ -1,5 +1,15 @@
 # 🦀 Google Maps to B2B GDPR, WCAG & Security Agency Lead Workflow (`100% Rust`)
 
+<!-- BAHATECH-MULTI-CHANNEL-START -->
+## Enterprise Offline License, Cloud API & AI Agent Endpoint
+
+- **Full Offline Lifetime License (`$0/mo`, zero cloud upload):** [ShieldMSP Radar — Agency & MSP Client Compliance Report Studio — $199](https://omni.bahatechsoftware.com/msp-attack-surface-kvkk-radar.html)  
+  *Need all 14 compliance & cybersecurity suites + Chrome MV3 Extensions?* [Omni All-14 Master Pass — $499](https://omni.bahatechsoftware.com/#bundle)
+- **Hosted Cloud API (Pay-Per-Event, zero setup):** [Apify Store — `bahatech/google-maps-b2b-compliance-lead-workflow`](https://apify.com/bahatech/google-maps-b2b-compliance-lead-workflow)
+- **AI Agent Pay-Per-Call (`x402` v2 Base Mainnet USDC, PayAI Bazaar indexed):** [`https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app`](https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app)
+
+<!-- BAHATECH-MULTI-CHANNEL-END -->
+
 [![Bahadirtash/google-maps-b2b-compliance-lead-workflow MCP server](https://glama.ai/mcp/servers/Bahadirtash/google-maps-b2b-compliance-lead-workflow/badges/score.svg)](https://glama.ai/mcp/servers/Bahadirtash/google-maps-b2b-compliance-lead-workflow)
 
 All-in-one **100% Pure Rust** B2B Agency Prospecting Workflow Actor & **Standby MCP Server (`/mcp`)** built for **Web Design, SEO, GDPR/Privacy, EAA/ADA Accessibility, and Cybersecurity MSP Agencies**.
