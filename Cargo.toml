@@ -4,6 +4,11 @@ version = "1.0.0"
 edition = "2021"
 license = "MIT"
 description = "100% Rust Google Maps to B2B Compliance & Security Agency Pitch Workflow Actor + Standby MCP Server"
+repository = "https://github.com/Bahadirtash/google-maps-b2b-compliance-lead-workflow"
+homepage = "https://omni.bahatechsoftware.com"
+readme = "README.md"
+categories = ["command-line-utilities", "web-programming"]
+keywords = ["google-maps", "b2b", "compliance", "leads", "mcp"]
 
 [workspace]
 
