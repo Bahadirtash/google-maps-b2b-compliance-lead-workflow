@@ -1,5 +1,7 @@
 # 🦀 Google Maps to B2B GDPR, WCAG & Security Agency Lead Workflow (`100% Rust`)
 
+[![Bahadirtash/google-maps-b2b-compliance-lead-workflow MCP server](https://glama.ai/mcp/servers/Bahadirtash/google-maps-b2b-compliance-lead-workflow/badges/score.svg)](https://glama.ai/mcp/servers/Bahadirtash/google-maps-b2b-compliance-lead-workflow)
+
 All-in-one **100% Pure Rust** B2B Agency Prospecting Workflow Actor & **Standby MCP Server (`/mcp`)** built for **Web Design, SEO, GDPR/Privacy, EAA/ADA Accessibility, and Cybersecurity MSP Agencies**.
 
 ## How This Zero-Overhead Workflow Replaces 4 Separate Tools
@@ -10,3 +12,9 @@ All-in-one **100% Pure Rust** B2B Agency Prospecting Workflow Actor & **Standby 
 
 ## Enterprise Suite
 Explore 14+ offline compliance & cybersecurity engines at **[omni.bahatechsoftware.com](https://omni.bahatechsoftware.com/)**.
+
+---
+
+## Inspect & Test Online (Glama MCP Directory)
+
+Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/servers/Bahadirtash/google-maps-b2b-compliance-lead-workflow) or test JSON-RPC calls with [MCP Inspector](https://glama.ai/mcp/inspector).
