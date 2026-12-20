@@ -34,7 +34,7 @@ Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/se
 ## Official Packages, Extensions & Pro License
 
 - **crates.io (100% Pure Rust CLI):** `cargo install google-maps-b2b-compliance-lead-workflow` — [https://crates.io/crates/google-maps-b2b-compliance-lead-workflow](https://crates.io/crates/google-maps-b2b-compliance-lead-workflow)
-- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/@Bahadirtash/google-maps-b2b-compliance-lead-workflow](https://glama.ai/mcp/servers/@Bahadirtash/google-maps-b2b-compliance-lead-workflow)
+- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/Bahadirtash/google-maps-b2b-compliance-lead-workflow](https://glama.ai/mcp/servers/Bahadirtash/google-maps-b2b-compliance-lead-workflow)
 - **Mozilla Firefox Add-on:** [https://addons.mozilla.org/en-US/firefox/addon/shieldmsp-live-spfdmarc-radar/](https://addons.mozilla.org/en-US/firefox/addon/shieldmsp-live-spfdmarc-radar/)
 - **Open VSX (Cursor / Windsurf / VSCodium, Verified):** [https://open-vsx.org/namespace/bahatech](https://open-vsx.org/namespace/bahatech)
 - **24/7 x402 v2 / MonetizedMCP Endpoint (Base USDC):** `https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp`
